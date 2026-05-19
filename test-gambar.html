@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Gambar - Website Sejarah</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .status {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .success {
+            color: green;
+            font-weight: bold;
+        }
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .image-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .image-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        .image-card h3 {
+            margin: 10px 0 5px 0;
+            font-size: 14px;
+            color: #333;
+        }
+        .image-card p {
+            margin: 0;
+            font-size: 12px;
+            color: #666;
+        }
+        .image-status {
+            margin-top: 10px;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        .loaded {
+            background: #d4edda;
+            color: #155724;
+        }
+        .failed {
+            background: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <h1>🖼️ Test Gambar Website Sejarah Indonesia</h1>
+    
+    <div class="status">
+        <h2>Status Loading Gambar</h2>
+        <p>Halaman ini untuk mengecek apakah semua gambar dapat dimuat dengan benar.</p>
+        <p id="summary">Memuat gambar...</p>
+    </div>
+
+    <div class="image-grid">
+        <div class="image-card">
+            <img src="images/1998.jpg" alt="Latar Belakang" id="img1">
+            <h3>Bab 1: Latar Belakang</h3>
+            <p>File: 1998.jpg</p>
+            <div class="image-status" id="status1">Memuat...</div>
+        </div>
+
+        <div class="image-card">
+            <img src="images/1301184ilustrasi-rupiah-dollar-AS780x390.jpg" alt="Nilai Rupiah" id="img2">
+            <h3>Bab 2: Menstabilkan Nilai Rupiah</h3>
+            <p>File: 1301184ilustrasi-rupiah-dollar-AS780x390.jpg</p>
+            <div class="image-status" id="status2">Memuat...</div>
+        </div>
+
+        <div class="image-card">
+            <img src="images/83ea98681b495348080fc10a50bc179f.avif" alt="IMF" id="img3">
+            <h3>Bab 3: Kerja Sama dengan IMF</h3>
+            <p>File: 83ea98681b495348080fc10a50bc179f.avif</p>
+            <div class="image-status" id="status3">Memuat...</div>
+        </div>
+
+        <div class="image-card">
+            <img src="images/Kebijakan-Habibie-Meningkatkan-Pertumbuhan-Ekonomi-Positif.jpg" alt="Perbankan" id="img4">
+            <h3>Bab 4: Reformasi Sistem Perbankan</h3>
+            <p>File: Kebijakan-Habibie-Meningkatkan-Pertumbuhan-Ekonomi-Positif.jpg</p>
+            <div class="image-status" id="status4">Memuat...</div>
+        </div>
+
+        <div class="image-card">
+            <img src="images/High-interest-debt.webp" alt="Inflasi" id="img5">
+            <h3>Bab 5: Pengendalian Inflasi</h3>
+            <p>File: High-interest-debt.webp</p>
+            <div class="image-status" id="status5">Memuat...</div>
+        </div>
+
+        <div class="image-card">
+            <img src="images/670c838e62956.jpg" alt="Bantuan Sosial" id="img6">
+            <h3>Bab 6: Program Bantuan Sosial</h3>
+            <p>File: 670c838e62956.jpg</p>
+            <div class="image-status" id="status6">Memuat...</div>
+        </div>
+
+        <div class="image-card">
+            <img src="images/kerja.jpg" alt="Lapangan Kerja" id="img7">
+            <h3>Bab 7: Membuka Lapangan Kerja</h3>
+            <p>File: kerja.jpg</p>
+            <div class="image-status" id="status7">Memuat...</div>
+        </div>
+    </div>
+
+    <script>
+        let loadedCount = 0;
+        let failedCount = 0;
+        const totalImages = 7;
+
+        function updateSummary() {
+            const summary = document.getElementById('summary');
+            if (loadedCount + failedCount === totalImages) {
+                if (failedCount === 0) {
+                    summary.innerHTML = `<span class="success">✅ Semua ${totalImages} gambar berhasil dimuat!</span>`;
+                } else {
+                    summary.innerHTML = `<span class="error">⚠️ ${failedCount} dari ${totalImages} gambar gagal dimuat. ${loadedCount} gambar berhasil dimuat.</span>`;
+                }
+            }
+        }
+
+        for (let i = 1; i <= totalImages; i++) {
+            const img = document.getElementById(`img${i}`);
+            const status = document.getElementById(`status${i}`);
+
+            img.onload = function() {
+                status.textContent = '✅ Berhasil dimuat';
+                status.className = 'image-status loaded';
+                loadedCount++;
+                updateSummary();
+            };
+
+            img.onerror = function() {
+                status.textContent = '❌ Gagal dimuat (404)';
+                status.className = 'image-status failed';
+                failedCount++;
+                updateSummary();
+            };
+        }
+    </script>
+</body>
+</html>

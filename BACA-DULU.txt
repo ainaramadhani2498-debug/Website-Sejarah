@@ -1,0 +1,77 @@
+================================================================================
+                    SOLUSI GAMBAR TIDAK MUNCUL DI GITHUB PAGES
+================================================================================
+
+MASALAH:
+--------
+Gambar muncul di lokal, tapi tidak muncul setelah deploy ke GitHub Pages.
+Error 404 di console browser.
+
+PENYEBAB:
+---------
+Folder "images" belum ter-upload ke GitHub karena Git belum diinisialisasi.
+
+SOLUSI CEPAT:
+-------------
+
+1. Install Git (jika belum):
+   https://git-scm.com/download/win
+
+2. PENTING: Gunakan Git Bash (bukan PowerShell!)
+   - Klik kanan di folder ini
+   - Pilih "Git Bash Here"
+   
+   ATAU cari "Git Bash" di Start Menu
+
+3. Jalankan perintah berikut satu per satu di Git Bash:
+
+   git init
+   git add .
+   git commit -m "Initial commit dengan gambar"
+   git remote add origin https://github.com/USERNAME/NAMA-REPO.git
+   git branch -M main
+   git push -u origin main
+
+   (Ganti USERNAME dan NAMA-REPO dengan milik Anda)
+
+4. Aktifkan GitHub Pages:
+   - Buka Settings > Pages
+   - Pilih branch "main"
+   - Save
+
+5. Tunggu 2-5 menit, website akan berfungsi!
+
+VERIFIKASI:
+-----------
+- Buka repository di GitHub
+- Pastikan folder "images" terlihat
+- Klik folder "images"
+- Pastikan ada 7 file gambar di dalamnya
+
+FILE BANTUAN:
+-------------
+- CARA-PAKAI-GIT-BASH.md    -> BACA INI DULU! Cara pakai Git Bash
+- SOLUSI-MASALAH-GAMBAR.md  -> Panduan lengkap dengan penjelasan detail
+- CARA-DEPLOY.md            -> Langkah-langkah deploy yang benar
+- CHECKLIST-GAMBAR.md       -> Daftar gambar yang digunakan
+- test-gambar.html          -> Test gambar di browser
+- cek-file.ps1              -> Script cek file gambar
+
+CATATAN PENTING:
+----------------
+Jika PowerShell tidak mengenali perintah "git", GUNAKAN GIT BASH!
+Baca file CARA-PAKAI-GIT-BASH.md untuk panduan lengkap.
+
+TEST LOKAL:
+-----------
+Buka file "test-gambar.html" di browser untuk memastikan semua gambar
+dapat dimuat dengan benar di lokal.
+
+KONTAK:
+-------
+Aina Mardia: @aiainaaaaa24
+Naila Nurul: @nailanrlmh_
+
+================================================================================
+                            SEMOGA BERHASIL! 🚀
+================================================================================
