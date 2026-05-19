@@ -1,0 +1,198 @@
+================================================================================
+                    LANGKAH MUDAH DEPLOY KE GITHUB PAGES
+                    (Khusus untuk Windows dengan Git Bash)
+================================================================================
+
+MASALAH ANDA:
+-------------
+PowerShell tidak mengenali perintah "git" setelah instalasi Git.
+
+SOLUSI:
+-------
+Gunakan GIT BASH (bukan PowerShell)!
+
+================================================================================
+                            LANGKAH-LANGKAH
+================================================================================
+
+LANGKAH 1: Buka Git Bash
+-------------------------
+Cara termudah:
+1. Buka folder website ini di File Explorer
+2. Klik kanan di area kosong
+3. Pilih "Git Bash Here"
+
+Jendela Git Bash akan terbuka dengan tulisan seperti:
+    user@LAPTOP MINGW64 ~/OneDrive/PPLG/website Sejarah
+
+✅ Jika sudah muncul, lanjut ke Langkah 2!
+
+
+LANGKAH 2: Cek Git Terinstall
+------------------------------
+Ketik di Git Bash:
+
+    git --version
+
+Jika muncul versi Git (contoh: git version 2.43.0), berarti Git siap! ✅
+
+
+LANGKAH 3: Inisialisasi Git
+----------------------------
+Ketik:
+
+    git init
+
+Output:
+    Initialized empty Git repository in .../.git/
+
+✅ Repository Git berhasil dibuat!
+
+
+LANGKAH 4: Tambahkan Semua File
+--------------------------------
+Ketik:
+
+    git add .
+
+(Titik di akhir itu penting!)
+
+Perintah ini akan menambahkan SEMUA file termasuk folder images/ ✅
+
+
+LANGKAH 5: Commit File
+-----------------------
+Ketik:
+
+    git commit -m "Initial commit dengan gambar"
+
+Output akan menunjukkan berapa file yang di-commit.
+Pastikan ada file dari folder images/!
+
+
+LANGKAH 6: Cek File yang Ter-commit (Opsional tapi Penting!)
+-------------------------------------------------------------
+Ketik:
+
+    git ls-files | grep images
+
+Jika muncul daftar file gambar seperti:
+    images/1998.jpg
+    images/kerja.jpg
+    ...
+
+Berarti folder images sudah ter-commit! ✅
+
+
+LANGKAH 7: Hubungkan dengan GitHub
+-----------------------------------
+Ganti USERNAME dan NAMA-REPO dengan milik Anda:
+
+    git remote add origin https://github.com/USERNAME/NAMA-REPO.git
+
+Contoh:
+    git remote add origin https://github.com/ainamardia/website-sejarah.git
+
+
+LANGKAH 8: Push ke GitHub
+--------------------------
+Ketik:
+
+    git branch -M main
+    git push -u origin main
+
+Jika diminta login:
+- Username: username GitHub Anda
+- Password: GUNAKAN PERSONAL ACCESS TOKEN (bukan password biasa!)
+
+Cara buat Personal Access Token:
+1. Buka GitHub.com
+2. Klik foto profil → Settings
+3. Developer settings → Personal access tokens → Tokens (classic)
+4. Generate new token (classic)
+5. Beri nama: "Website Sejarah"
+6. Centang: repo (full control)
+7. Generate token
+8. COPY TOKEN dan simpan (tidak bisa dilihat lagi!)
+9. Paste token saat diminta password di Git Bash
+
+
+LANGKAH 9: Verifikasi di GitHub
+--------------------------------
+1. Buka repository di GitHub
+2. Refresh halaman (F5)
+3. Pastikan folder "images" terlihat
+4. Klik folder "images"
+5. Pastikan 7 file gambar ada di sana
+
+
+LANGKAH 10: Aktifkan GitHub Pages
+----------------------------------
+1. Di repository, klik "Settings"
+2. Klik "Pages" di menu kiri
+3. Di "Source", pilih:
+   - Branch: main
+   - Folder: / (root)
+4. Klik "Save"
+5. Tunggu 2-5 menit
+6. Buka link yang muncul (https://USERNAME.github.io/NAMA-REPO/)
+
+
+LANGKAH 11: Cek Website
+------------------------
+1. Buka website di browser
+2. Tekan F12 untuk buka Developer Tools
+3. Lihat tab "Console"
+4. Jika tidak ada error 404, berarti BERHASIL! 🎉
+
+================================================================================
+                            TROUBLESHOOTING
+================================================================================
+
+❌ "Git Bash Here" tidak muncul saat klik kanan
+   Solusi: Cari "Git Bash" di Start Menu, lalu navigasi ke folder:
+           cd "/c/Users/Aina Mardia/OneDrive/PPLG/website Sejarah"
+
+❌ "remote origin already exists"
+   Solusi: git remote remove origin
+           git remote add origin https://github.com/USERNAME/NAMA-REPO.git
+
+❌ "failed to push some refs"
+   Solusi: git pull origin main --rebase
+           git push origin main
+
+❌ Folder images tidak muncul di GitHub
+   Solusi: git add images/
+           git commit -m "Add images folder"
+           git push
+
+❌ Lupa Personal Access Token
+   Solusi: Buat token baru di GitHub Settings → Developer settings
+
+================================================================================
+                            PERINTAH BERGUNA
+================================================================================
+
+Cek status:                 git status
+Lihat file ter-commit:      git ls-files
+Lihat file gambar:          git ls-files | grep images
+Lihat remote:               git remote -v
+Update perubahan:           git add .
+                            git commit -m "Deskripsi"
+                            git push
+
+================================================================================
+                            FILE BANTUAN LAINNYA
+================================================================================
+
+CARA-PAKAI-GIT-BASH.md     -> Panduan lengkap Git Bash
+SOLUSI-MASALAH-GAMBAR.md   -> Penjelasan masalah dan solusi
+test-gambar.html           -> Test gambar di browser lokal
+
+================================================================================
+                            SEMOGA BERHASIL! 🚀
+================================================================================
+
+Kontak:
+- Aina Mardia: @aiainaaaaa24
+- Naila Nurul: @nailanrlmh_
